@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>值得关注的人 · AI × Trading</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#ffffff; --ink:#1a1a18; --muted:#6c6a63; --line:#e8e5dd;
+    --accent:#111111;
+    --researcher:#3b6cf6; --podcast:#8b5cf6; --feature:#f97316; --blogger:#0f9d8f; --trader:#c07a1e;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+  header.hero{
+    padding:64px 0 34px;
+    background:
+      radial-gradient(900px 420px at 12% -10%, rgba(59,108,246,.12), transparent 60%),
+      radial-gradient(700px 360px at 95% 0%, rgba(249,115,22,.12), transparent 60%);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#111}
+  h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em;font-weight:750}
+  h1 span{background:linear-gradient(90deg,#3b6cf6,#8b5cf6 45%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{max-width:760px;color:var(--muted);font-size:16px;margin:0}
+  .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px}
+  .meta .stat{display:flex;flex-direction:column;gap:2px}
+  .meta .stat b{font-size:22px;letter-spacing:-.01em}
+  .meta .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+  .search{position:relative;flex:1 1 280px;min-width:220px}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+  .search input{
+    width:100%;padding:13px 14px 13px 40px;border:1px solid var(--line);border-radius:999px;background:#fff;
+    font-size:14px;color:var(--ink);outline:none;transition:.2s;
+  }
+  .search input:focus{border-color:#b9b6ad;box-shadow:0 0 0 4px rgba(17,17,17,.05)}
+  .hint{font-size:12px;color:var(--muted)}
+  main{padding:26px 0 60px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:8px 14px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+    transition:.15s;font-family:inherit;
+  }
+  .chip:hover{border-color:#c9c5bb}
+  .chip.active{background:#111;border-color:#111;color:#fff}
+  .chip .n{font-size:11px;opacity:.55}
+  .chip.active .n{opacity:.7}
+  .group{margin:34px 0 0}
+  .group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .group-head h2{font-size:20px;margin:0;letter-spacing:-.01em}
+  .group-head .bar{width:22px;height:4px;border-radius:2px;background:var(--accent)}
+  .group-head .count{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;display:flex;flex-direction:column;gap:12px;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(17,17,17,.28);border-color:#d9d5cb}
+  .card-top{display:flex;gap:12px;align-items:center}
+  .avatar-box{position:relative;width:54px;height:54px;flex:0 0 54px}
+  .avatar{
+    width:100%;height:100%;border-radius:50%;object-fit:cover;
+    background:#eae7df;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);
+  }
+  .avatar.hide{display:none}
+  .avatar-fallback{
+    position:absolute;inset:0;border-radius:50%;display:none;align-items:center;justify-content:center;
+    background:#eae7df;color:#555;font-weight:700;font-size:18px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);
+  }
+  .avatar-fallback.show{display:flex}
+  .who{min-width:0;flex:1}
+  .name{font-weight:650;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .handle{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .followers{font-size:11.5px;color:#8b897f;white-space:nowrap}
+  .role{font-size:12.5px;color:#4f4d46;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{font-size:11px;letter-spacing:.02em;padding:3px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .pill.researcher{color:var(--researcher);background:rgba(59,108,246,.1)}
+  .pill.podcast{color:var(--podcast);background:rgba(139,92,246,.11)}
+  .pill.feature{color:#d95f08;background:rgba(249,115,22,.12)}
+  .pill.blogger{color:var(--blogger);background:rgba(15,157,143,.11)}
+  .pill.trader{color:#a86510;background:rgba(192,122,30,.13)}
+  .desc{font-size:13.5px;color:#4c4a43;margin:0;flex:1}
+  .links{display:flex;gap:8px;flex-wrap:wrap;padding-top:2px}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:7px 11px;border-radius:10px;
+    border:1px solid var(--line);color:#2f2e29;background:#fcfbf8;transition:.15s;
+  }
+  .btn:hover{background:#111;color:#fff;border-color:#111}
+  .btn svg{width:13px;height:13px}
+  .btn.primary{background:#111;color:#fff;border-color:#111}
+  .btn.primary:hover{opacity:.88}
+  .empty{display:none;text-align:center;padding:60px 20px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:12px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+  .topnote{font-size:12.5px;color:var(--muted);margin-top:10px}
+  @media (max-width:640px){
+    header.hero{padding:44px 0 26px}
+    .grid{grid-template-columns:1fr}
+    .meta{gap:16px}
+    .btn{padding:7px 9px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> WHO TO FOLLOW · AI × TRADING</div>
+    <h1>值得关注的人<br><span>AI × 裸K 交易</span></h1>
+    <p class="sub">一份持续维护的关注清单：AI 研究者、访谈者、新功能一手源、博客作者，以及做裸K / 价格行为的交易者。每个条目都附上 Twitter、YouTube 与个人博客（如有），方便直接跳转。</p>
+    <div class="meta">
+      <div class="stat"><b id="stat-total">70</b><span>人物</span></div>
+      <div class="stat"><b>5</b><span>分类</span></div>
+      <div class="stat"><b id="stat-updated">2026-12-22</b><span>更新于</span></div>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜索名字、handle、公司、关键词…" autocomplete="off" />
+      </label>
+      <span class="hint" id="hint"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <div id="groups"></div>
+    <div class="empty" id="empty">没有匹配的人，换个关键词试试。</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>数据截至 2026-12-22 · 人物信息来自 X 主页与公开网站。</div>
+    <div>“投资”分类仅整理交易方法论与观点，不构成任何投资建议。</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+const DATA = window.WATCHLIST;
+const CAT_ORDER = Object.keys(DATA.categories);
+const CAT_COLOR = {
+  researcher:'#3b6cf6', podcast:'#8b5cf6', feature:'#f97316', blogger:'#0f9d8f', trader:'#c07a1e'
+};
+const els = {
+  chips: document.getElementById('chips'),
+  groups: document.getElementById('groups'),
+  empty: document.getElementById('empty'),
+  q: document.getElementById('q'),
+  hint: document.getElementById('hint'),
+  total: document.getElementById('stat-total'),
+  updated: document.getElementById('stat-updated')
+};
+els.total.textContent = DATA.people.length;
+els.updated.textContent = DATA.updated;
+
+const state = { cat: 'all', q: '' };
+
+const catCounts = {};
+CAT_ORDER.forEach(c => catCounts[c] = DATA.people.filter(p => p.category === c).length);
+
+function chipLabel(cat, count) {
+  if (cat === 'all') return `全部 <span class="n">${count}</span>`;
+  return `${DATA.categories[cat]} <span class="n">${count}</span>`;
+}
+
+function renderChips() {
+  els.chips.innerHTML = `<button class="chip ${state.cat==='all'?'active':''}" data-cat="all">${chipLabel('all', DATA.people.length)}</button>`;
+  CAT_ORDER.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = `chip ${state.cat===cat?'active':''}`;
+    b.dataset.cat = cat;
+    b.innerHTML = chipLabel(cat, catCounts[cat]);
+    els.chips.appendChild(b);
+  });
+  els.chips.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.cat = btn.dataset.cat;
+      renderChips(); render();
+    });
+  });
+}
+
+function fmtFollowers(n) {
+  if (!n) return '';
+  if (n >= 1000000) return (n/1000000).toFixed(1).replace(/\.0$/,'') + 'M 粉丝';
+  if (n >= 10000) return (n/10000).toFixed(1).replace(/\.0$/,'') + '万 粉丝';
+  if (n >= 1000) return (n/1000).toFixed(1).replace(/\.0$/,'') + 'k 粉丝';
+  return n + ' 粉丝';
+}
+
+const ICON = {
+  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.8l-5-6.6L5.6 22H2.5l8-9.2L1.5 2h6.9l4.6 6.1L18.9 2z"/></svg>',
+  yt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>',
+  blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>'
+};
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function cardHTML(p) {
+  const initial = esc((p.name || p.handle).trim().charAt(0).toUpperCase());
+  return `
+    <article class="card" data-cat="${esc(p.category)}">
+      <div class="card-top">
+        <div class="avatar-box">
+          <img class="avatar" loading="lazy" src="${esc(p.avatar)}" alt="${esc(p.name)} 的 Twitter 头像"
+               onerror="this.classList.add('hide');this.nextElementSibling.classList.add('show')" />
+          <div class="avatar-fallback">${initial}</div>
+        </div>
+        <div class="who">
+          <div class="name" title="${esc(p.name)}">${esc(p.name)}</div>
+          <div class="handle">@${esc(p.handle)}</div>
+        </div>
+        <div class="followers">${fmtFollowers(p.followers)}</div>
+      </div>
+      <div class="role">
+        <span class="pill ${esc(p.category)}">${esc(DATA.categories[p.category])}</span>
+        <span>${esc(p.role)}</span>
+      </div>
+      <p class="desc">${esc(p.description)}</p>
+      <div class="links">
+        <a class="btn primary" href="${esc(p.twitter)}" target="_blank" rel="noopener">${ICON.x} Twitter</a>
+        ${p.youtube ? `<a class="btn" href="${esc(p.youtube)}" target="_blank" rel="noopener">${ICON.yt} YouTube</a>` : ''}
+        ${p.blog ? `<a class="btn" href="${esc(p.blog)}" target="_blank" rel="noopener">${ICON.blog} 博客</a>` : ''}
+      </div>
+    </article>`;
+}
+
+function visiblePeople() {
+  const q = state.q.trim().toLowerCase();
+  return DATA.people.filter(p => {
+    if (state.cat !== 'all' && p.category !== state.cat) return false;
+    if (!q) return true;
+    return [p.name, p.handle, p.role, p.description, DATA.categories[p.category]]
+      .join(' ').toLowerCase().includes(q);
+  });
+}
+
+function render() {
+  const list = visiblePeople();
+  els.hint.textContent = `显示 ${list.length} / ${DATA.people.length} 人`;
+  if (!list.length) {
+    els.groups.innerHTML = '';
+    els.empty.style.display = 'block';
+    return;
+  }
+  els.empty.style.display = 'none';
+  let html = '';
+  CAT_ORDER.forEach(cat => {
+    const items = list.filter(p => p.category === cat);
+    if (!items.length) return;
+    html += `<section class="group">
+      <div class="group-head">
+        <span class="bar" style="background:${CAT_COLOR[cat]}"></span>
+        <h2>${DATA.categories[cat]}</h2>
+        <span class="count">${items.length} 人</span>
+      </div>
+      <div class="grid">${items.map(cardHTML).join('')}</div>
+    </section>`;
+  });
+  els.groups.innerHTML = html;
+}
+
+els.q.addEventListener('input', () => { state.q = els.q.value; render(); });
+renderChips();
+render();
+</script>
+</body>
+</html>
