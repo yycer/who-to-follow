@@ -1,0 +1,25 @@
+{
+  "timezone": "Asia/Shanghai",
+  "window_hours": 24,
+  "ima": {
+    "knowledge_base_name": "合一投研资讯",
+    "knowledge_base_id": "ima_kb_VijxlqWt",
+    "folder_name": "一手信息",
+    "folder_id": "folder_7541338115432933"
+  },
+  "blog_hints": {
+    "gdb": {
+      "feed_url": "https://blog.gregbrockman.com/feed",
+      "note": "使用本人主页所链接的独立博客订阅"
+    },
+    "danshipper": {
+      "sitemap_url": "https://every.to/sitemap.xml",
+      "author_filter": "Dan Shipper",
+      "note": "Every 站点地图，按作者 Dan Shipper 过滤"
+    },
+    "evanhub": {
+      "author_filter": "Evan Hubinger",
+      "note": "Alignment Forum 站点 RSS，按作者过滤"
+    }
+  }
+}

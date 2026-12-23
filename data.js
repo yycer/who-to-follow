@@ -109,8 +109,21 @@ window.WATCHLIST = {
       "avatar": "avatars/ylecun.jpg",
       "twitter": "https://x.com/ylecun",
       "youtube": "",
-      "blog": "https://yann.lecun.com",
+      "blog": "http://yann.lecun.com",
       "description": "AMI Labs 创始人、NYU 教授，自监督学习与世界模型路线的代表人物。"
+    },
+    {
+      "id": "deepseek_ai",
+      "name": "DeepSeek",
+      "handle": "deepseek_ai",
+      "category": "researcher",
+      "role": "AI 公司 · 开源大模型",
+      "followers": 1262556,
+      "avatar": "avatars/deepseek_ai.jpg",
+      "twitter": "https://x.com/deepseek_ai",
+      "youtube": "",
+      "blog": "https://www.deepseek.com/",
+      "description": "DeepSeek 官方账号，发布 DeepSeek 系列模型、开源进展与研究动态。"
     },
     {
       "id": "gdb",
@@ -321,6 +334,84 @@ window.WATCHLIST = {
       "description": "Anthropic Alignment Science 负责人，sleeper agents 等对齐研究的作者。"
     },
     {
+      "id": "zizhpan",
+      "name": "Zizheng Pan",
+      "handle": "zizhpan",
+      "category": "researcher",
+      "role": "DeepSeek 研究员 · 多模态 / 长上下文",
+      "followers": 62889,
+      "avatar": "avatars/zizhpan.jpg",
+      "twitter": "https://x.com/zizhpan",
+      "youtube": "",
+      "blog": "https://zizhengpan.github.io/",
+      "description": "DeepSeek 研究员，自 2024 年起做多模态大模型，参与 DeepSeek-VL2、V3.2、V4 等工作。"
+    },
+    {
+      "id": "victor207755822",
+      "name": "Deli Chen",
+      "handle": "victor207755822",
+      "category": "researcher",
+      "role": "DeepSeek 资深研究员 · 推理 / 研究自动化",
+      "followers": 34838,
+      "avatar": "avatars/victor207755822.jpg",
+      "twitter": "https://x.com/victor207755822",
+      "youtube": "",
+      "blog": "https://victorchen96.github.io/",
+      "description": "DeepSeek 资深研究员，DeepSeek-V1–V4、R1、Coder、MoE 等核心贡献者；近期开源 Deli AutoResearch，关注自博弈与研究自动化。"
+    },
+    {
+      "id": "zhs05232838",
+      "name": "Zhihong Shao",
+      "handle": "zhs05232838",
+      "category": "researcher",
+      "role": "DeepSeek 研究员 · 数学推理 / RL",
+      "followers": 10456,
+      "avatar": "avatars/zhs05232838.jpg",
+      "twitter": "https://x.com/zhs05232838",
+      "youtube": "",
+      "blog": "https://zhihongshao.github.io/",
+      "description": "DeepSeek 研究员，DeepSeek-R1、DeepSeekMath、DeepSeek-Prover 等核心作者；清华博士，MIT TR35 入选者。"
+    },
+    {
+      "id": "pigjunebaba",
+      "name": "Runxin Xu",
+      "handle": "pigjunebaba",
+      "category": "researcher",
+      "role": "DeepSeek 研究员 · 大模型 / 后训练",
+      "followers": 7380,
+      "avatar": "avatars/pigjunebaba.jpg",
+      "twitter": "https://x.com/pigjunebaba",
+      "youtube": "",
+      "blog": "https://runxinxu.github.io/",
+      "description": "DeepSeek 研究员，深度参与 V1–V4.1、R1 及 Math / Coder / MoE 系列；关注可扩展的 LLM 后训练与推理。"
+    },
+    {
+      "id": "pkucxk",
+      "name": "Xiaokang Chen",
+      "handle": "PKUCXK",
+      "category": "researcher",
+      "role": "DeepSeek 多模态研究员",
+      "followers": 6463,
+      "avatar": "avatars/PKUCXK.jpg",
+      "twitter": "https://x.com/PKUCXK",
+      "youtube": "",
+      "blog": "https://charlescxk.github.io/",
+      "description": "DeepSeek 多模态团队技术成员，研究基础模型的多模态预训练与后训练；北京大学博士。"
+    },
+    {
+      "id": "weiliu99",
+      "name": "Wei Liu",
+      "handle": "WeiLiu99",
+      "category": "researcher",
+      "role": "DeepSeek · Coding Agents",
+      "followers": 1596,
+      "avatar": "avatars/WeiLiu99.jpg",
+      "twitter": "https://x.com/WeiLiu99",
+      "youtube": "",
+      "blog": "https://vpeterv.github.io/",
+      "description": "在 DeepSeek 研究 coding agents，HKUST 博士生；关注代码模型、推理与 Agent。"
+    },
+    {
       "id": "lexfridman",
       "name": "Lex Fridman",
       "handle": "lexfridman",
@@ -421,7 +512,7 @@ window.WATCHLIST = {
       "avatar": "avatars/saranormous.jpg",
       "twitter": "https://x.com/saranormous",
       "youtube": "https://www.youtube.com/@NoPriorsPodcast",
-      "blog": "https://www.no-priors.com/",
+      "blog": "https://linktr.ee/nopriors",
       "description": "No Priors 主持、Conviction 创始人。每周访谈 AI 创业者与研究者。"
     },
     {
@@ -854,6 +945,19 @@ window.WATCHLIST = {
       "description": "2020 全美投资冠军，分享价格行为 setups 与规则。"
     },
     {
+      "id": "louiepriceaction",
+      "name": "方方土PriceAction",
+      "handle": "LouiePriceAction",
+      "category": "trader",
+      "role": "Al Brooks 价格行为 · ES/GC/CL 期货",
+      "followers": 98200,
+      "avatar": "avatars/LouiePriceAction.jpg",
+      "twitter": "",
+      "youtube": "https://www.youtube.com/@LouiePriceAction",
+      "blog": "",
+      "description": "Al Brooks 视频课中文翻译、职业价格行为交易员；主做 ES/GC/CL 期货与美股期权，也交易 A 股，实盘记录公开。"
+    },
+    {
       "id": "hoyooyoo",
       "name": "秋生trader",
       "handle": "Hoyooyoo",
@@ -904,6 +1008,19 @@ window.WATCHLIST = {
       "youtube": "https://www.youtube.com/@kbeast_eth",
       "blog": "",
       "description": "中文加密交易者，价格行为/流动性分析，YouTube 有系统内容。"
+    },
+    {
+      "id": "traderk_pa",
+      "name": "Trader 老K",
+      "handle": "TraderK_PA",
+      "category": "trader",
+      "role": "价格行为 · 日内 / 波段",
+      "followers": 15800,
+      "avatar": "avatars/TraderK_PA.jpg",
+      "twitter": "",
+      "youtube": "https://www.youtube.com/@TraderK_PA",
+      "blog": "",
+      "description": "中文价格行为交易者，专注日内与波段交易；YouTube 系统讲图表分析、入场规则与交易复盘。"
     },
     {
       "id": "traderdrysdale",

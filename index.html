@@ -4,10 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>值得关注的人 · AI × Trading</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#f6f5f1" />
 <style>
   :root{
     --bg:#f6f5f1; --card:#ffffff; --ink:#1a1a18; --muted:#6c6a63; --line:#e8e5dd;
-    --accent:#111111;
+    --accent:#111111; --yt:#ff2b20;
     --researcher:#3b6cf6; --podcast:#8b5cf6; --feature:#f97316; --blogger:#0f9d8f; --trader:#c07a1e;
     --radius:18px;
   }
@@ -22,7 +26,7 @@
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1220px;margin:0 auto;padding:0 22px}
   header.hero{
-    padding:64px 0 34px;
+    padding:32px 0 22px;
     background:
       radial-gradient(900px 420px at 12% -10%, rgba(59,108,246,.12), transparent 60%),
       radial-gradient(700px 360px at 95% 0%, rgba(249,115,22,.12), transparent 60%);
@@ -33,24 +37,23 @@
     display:flex;gap:10px;align-items:center;flex-wrap:wrap;
   }
   .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#111}
-  h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em;font-weight:750}
+  h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;margin:12px 0 0;letter-spacing:-.02em;font-weight:750}
   h1 span{background:linear-gradient(90deg,#3b6cf6,#8b5cf6 45%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{max-width:760px;color:var(--muted);font-size:16px;margin:0}
-  .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px}
+  .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
   .meta .stat{display:flex;flex-direction:column;gap:2px}
   .meta .stat b{font-size:22px;letter-spacing:-.01em}
   .meta .stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
-  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
   .search{position:relative;flex:1 1 280px;min-width:220px}
   .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
   .search input{
-    width:100%;padding:13px 14px 13px 40px;border:1px solid var(--line);border-radius:999px;background:#fff;
+    width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:999px;background:#fff;
     font-size:14px;color:var(--ink);outline:none;transition:.2s;
   }
   .search input:focus{border-color:#b9b6ad;box-shadow:0 0 0 4px rgba(17,17,17,.05)}
   .hint{font-size:12px;color:var(--muted)}
-  main{padding:26px 0 60px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  main{padding:20px 0 56px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
   .chip{
     border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
     padding:8px 14px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
@@ -60,7 +63,7 @@
   .chip.active{background:#111;border-color:#111;color:#fff}
   .chip .n{font-size:11px;opacity:.55}
   .chip.active .n{opacity:.7}
-  .group{margin:34px 0 0}
+  .group{margin:28px 0 0}
   .group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
   .group-head h2{font-size:20px;margin:0;letter-spacing:-.01em}
   .group-head .bar{width:22px;height:4px;border-radius:2px;background:var(--accent)}
@@ -106,13 +109,19 @@
   .btn svg{width:13px;height:13px}
   .btn.primary{background:#111;color:#fff;border-color:#111}
   .btn.primary:hover{opacity:.88}
+  .btn.yt{color:#b42318;border-color:#f2c9c4;background:#fff7f5}
+  .btn.yt svg{color:var(--yt)}
+  .btn.yt:hover{background:#d92d20;border-color:#d92d20;color:#fff}
+  .btn.yt:hover svg{color:#fff}
+  .btn.yt.primary{background:#111;color:#fff;border-color:#111}
+  .btn.yt.primary:hover{background:#d92d20;border-color:#d92d20;color:#fff}
   .empty{display:none;text-align:center;padding:60px 20px;color:var(--muted)}
   footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:12px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{text-decoration:underline;text-underline-offset:3px}
   .topnote{font-size:12.5px;color:var(--muted);margin-top:10px}
   @media (max-width:640px){
-    header.hero{padding:44px 0 26px}
+    header.hero{padding:24px 0 18px}
     .grid{grid-template-columns:1fr}
     .meta{gap:16px}
     .btn{padding:7px 9px}
@@ -125,9 +134,8 @@
   <div class="wrap">
     <div class="eyebrow"><span class="dot"></span> WHO TO FOLLOW · AI × TRADING</div>
     <h1>值得关注的人<br><span>AI × 裸K 交易</span></h1>
-    <p class="sub">一份持续维护的关注清单：AI 研究者、访谈者、新功能一手源、博客作者，以及做裸K / 价格行为的交易者。每个条目都附上 Twitter、YouTube 与个人博客（如有），方便直接跳转。</p>
     <div class="meta">
-      <div class="stat"><b id="stat-total">70</b><span>人物</span></div>
+      <div class="stat"><b id="stat-total">79</b><span>人物</span></div>
       <div class="stat"><b>5</b><span>分类</span></div>
       <div class="stat"><b id="stat-updated">2026-12-22</b><span>更新于</span></div>
     </div>
@@ -151,7 +159,7 @@
 
 <footer>
   <div class="wrap">
-    <div>数据截至 2026-12-22 · 人物信息来自 X 主页与公开网站。</div>
+    <div>数据截至 2026-12-22 · 人物信息来自 X、YouTube 等公开主页。</div>
     <div>“投资”分类仅整理交易方法论与观点，不构成任何投资建议。</div>
   </div>
 </footer>
@@ -202,12 +210,12 @@ function renderChips() {
   });
 }
 
-function fmtFollowers(n) {
+function fmtFollowers(n, label = '粉丝') {
   if (!n) return '';
-  if (n >= 1000000) return (n/1000000).toFixed(1).replace(/\.0$/,'') + 'M 粉丝';
-  if (n >= 10000) return (n/10000).toFixed(1).replace(/\.0$/,'') + '万 粉丝';
-  if (n >= 1000) return (n/1000).toFixed(1).replace(/\.0$/,'') + 'k 粉丝';
-  return n + ' 粉丝';
+  if (n >= 1000000) return (n/1000000).toFixed(1).replace(/\.0$/,'') + 'M ' + label;
+  if (n >= 10000) return (n/10000).toFixed(1).replace(/\.0$/,'') + '万 ' + label;
+  if (n >= 1000) return (n/1000).toFixed(1).replace(/\.0$/,'') + 'k ' + label;
+  return n + ' ' + label;
 }
 
 const ICON = {
@@ -236,7 +244,7 @@ function cardHTML(p) {
           <div class="name" title="${esc(p.name)}">${esc(p.name)}</div>
           <div class="handle">@${esc(p.handle)}</div>
         </div>
-        <div class="followers">${fmtFollowers(p.followers)}</div>
+        <div class="followers">${fmtFollowers(p.followers, p.twitter ? '粉丝' : '订阅')}</div>
       </div>
       <div class="role">
         <span class="pill ${esc(p.category)}">${esc(DATA.categories[p.category])}</span>
@@ -244,8 +252,8 @@ function cardHTML(p) {
       </div>
       <p class="desc">${esc(p.description)}</p>
       <div class="links">
-        <a class="btn primary" href="${esc(p.twitter)}" target="_blank" rel="noopener">${ICON.x} Twitter</a>
-        ${p.youtube ? `<a class="btn" href="${esc(p.youtube)}" target="_blank" rel="noopener">${ICON.yt} YouTube</a>` : ''}
+        ${p.twitter ? `<a class="btn primary" href="${esc(p.twitter)}" target="_blank" rel="noopener">${ICON.x} Twitter</a>` : ''}
+        ${p.youtube ? `<a class="btn yt${p.twitter ? '' : ' primary'}" href="${esc(p.youtube)}" target="_blank" rel="noopener">${ICON.yt} YouTube</a>` : ''}
         ${p.blog ? `<a class="btn" href="${esc(p.blog)}" target="_blank" rel="noopener">${ICON.blog} 博客</a>` : ''}
       </div>
     </article>`;

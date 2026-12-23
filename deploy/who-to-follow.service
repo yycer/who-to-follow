@@ -1,0 +1,17 @@
+[Unit]
+Description=who-to-follow static site (AI x Trading)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/who-to-follow
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m http.server 8794 --bind 0.0.0.0 --directory %h/projects/who-to-follow
+Restart=always
+RestartSec=3
+StandardOutput=append:%h/projects/who-to-follow/.run/server.log
+StandardError=append:%h/projects/who-to-follow/.run/server.log
+
+[Install]
+WantedBy=default.target
